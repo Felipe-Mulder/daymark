@@ -1,0 +1,418 @@
+/* ==================== RESET E CONFIGURAÇÕES BÁSICAS ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Paleta de cores */
+    --cor-primaria: #4a5d7c;
+    --cor-primaria-escura: #3a4d6c;
+    --cor-secundaria: #7b9eb0;
+    --cor-destaque: #d4a574;
+    --cor-fundo: #f5f7fa;
+    --cor-branco: #ffffff;
+    --cor-texto: #2c3e50;
+    --cor-texto-claro: #5a6c7d;
+    --cor-borda: #dde2e8;
+    --cor-erro: #e74c3c;
+    --cor-erro-fundo: #fdecea;
+    --cor-sucesso: #27ae60;
+    
+    /* Sombras */
+    --sombra-leve: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --sombra-media: 0 4px 16px rgba(0, 0, 0, 0.12);
+    --sombra-forte: 0 8px 24px rgba(0, 0, 0, 0.16);
+    
+    /* Transições */
+    --transicao-rapida: 0.2s ease;
+    --transicao-media: 0.3s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==================== NAVEGAÇÃO ==================== */
+nav {
+    background-color: var(--cor-branco);
+    padding: 1rem 2rem;
+    box-shadow: var(--sombra-leve);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--cor-texto);
+    transition: var(--transicao-rapida);
+}
+
+nav > a {
+    display: flex;
+    align-items: center;
+}
+
+#logo {
+    max-width: 200px;
+    height: auto;
+    transition: var(--transicao-rapida);
+}
+
+#logo:hover {
+    opacity: 0.8;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+nav ul li a {
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    transition: var(--transicao-rapida);
+}
+
+nav ul li a:hover {
+    background-color: var(--cor-fundo);
+    color: var(--cor-primaria);
+}
+
+/* ==================== HEADER ==================== */
+header {
+    background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-secundaria) 100%);
+    color: var(--cor-branco);
+    padding: 3rem 2rem;
+    text-align: center;
+    box-shadow: var(--sombra-media);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* ==================== MAIN CONTENT ==================== */
+main {
+    flex: 1;
+    max-width: 1200px;
+    width: 100%;
+    margin: 2rem auto;
+    padding: 2rem;
+}
+
+main p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    text-align: justify;
+}
+
+main strong {
+    color: var(--cor-primaria);
+    font-weight: 600;
+}
+
+/* ==================== FORMULÁRIOS ==================== */
+.rl-form {
+    max-width: 500px;
+    margin: 0 auto;
+    background-color: var(--cor-branco);
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: var(--sombra-media);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+label {
+    font-weight: 500;
+    color: var(--cor-texto);
+    margin-bottom: -0.8rem;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="date"],
+textarea,
+select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--cor-borda);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: var(--transicao-rapida);
+    background-color: var(--cor-fundo);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+    background-color: var(--cor-branco);
+    box-shadow: 0 0 0 3px rgba(74, 93, 124, 0.1);
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+button,
+input[type="submit"] {
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+    padding: 0.9rem 2rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transicao-rapida);
+    box-shadow: var(--sombra-leve);
+}
+
+button:hover,
+input[type="submit"]:hover {
+    background-color: var(--cor-primaria-escura);
+    box-shadow: var(--sombra-media);
+    transform: translateY(-2px);
+}
+
+button:active,
+input[type="submit"]:active {
+    transform: translateY(0);
+}
+
+small {
+    color: var(--cor-texto-claro);
+    font-size: 0.875rem;
+}
+
+/* ==================== MENSAGENS DE ERRO ==================== */
+.error_message {
+    background-color: var(--cor-erro-fundo);
+    border-left: 4px solid var(--cor-erro);
+    color: var(--cor-erro);
+    padding: 1rem 1.5rem;
+    border-radius: 6px;
+    margin: 1rem 2rem;
+    box-shadow: var(--sombra-leve);
+}
+
+.error_message p {
+    margin: 0;
+    font-weight: 500;
+}
+
+/* ==================== FOOTER ==================== */
+footer {
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+    padding: 2rem;
+    text-align: center;
+    margin-top: auto;
+}
+
+footer address {
+    font-style: normal;
+    margin-bottom: 1rem;
+}
+
+footer a {
+    color: var(--cor-destaque);
+    text-decoration: none;
+    transition: var(--transicao-rapida);
+    font-weight: 500;
+}
+
+footer a:hover {
+    color: var(--cor-branco);
+    text-decoration: underline;
+}
+
+/* ==================== ELEMENTOS FUTUROS ==================== */
+
+/* Cards */
+.card {
+    background-color: var(--cor-branco);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--sombra-leve);
+    transition: var(--transicao-media);
+    border: 1px solid var(--cor-borda);
+}
+
+.card:hover {
+    box-shadow: var(--sombra-media);
+    transform: translateY(-4px);
+}
+
+/* Tabelas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--cor-branco);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--sombra-leve);
+}
+
+thead {
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+}
+
+th, td {
+    padding: 1rem;
+    text-align: left;
+}
+
+tbody tr {
+    border-bottom: 1px solid var(--cor-borda);
+    transition: var(--transicao-rapida);
+}
+
+tbody tr:hover {
+    background-color: var(--cor-fundo);
+}
+
+/* Listas */
+ul, ol {
+    margin-left: 2rem;
+    margin-bottom: 1rem;
+}
+
+li {
+    margin-bottom: 0.5rem;
+}
+
+/* Links */
+a {
+    color: var(--cor-primaria);
+    transition: var(--transicao-rapida);
+}
+
+a:hover {
+    color: var(--cor-primaria-escura);
+}
+
+/* Alertas/Avisos */
+.alert {
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border-left: 4px solid;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    border-color: var(--cor-sucesso);
+    color: #155724;
+}
+
+.alert-info {
+    background-color: #d1ecf1;
+    border-color: #17a2b8;
+    color: #0c5460;
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 12px;
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+}
+
+/* ==================== RESPONSIVIDADE ==================== */
+@media (max-width: 768px) {
+    nav {
+        justify-content: center;
+        padding: 0.75rem 1rem;
+    }
+    
+    nav > a {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 0.5rem;
+    }
+    
+    #logo {
+        max-width: 160px;
+    }
+    
+    nav ul {
+        width: 100%;
+        justify-content: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+    
+    nav ul li a {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    main {
+        padding: 1rem;
+    }
+    
+    .rl-form {
+        padding: 1.5rem;
+    }
+    
+    main p {
+        text-align: left;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+    
+    #logo {
+        max-width: 150px;
+    }
+    
+    .rl-form {
+        padding: 1rem;
+    }
+}
